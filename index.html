@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vipin Manoj | Portfolio</title>
+
+  <!-- ================== STYLES ================== -->
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Segoe UI", sans-serif;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: #0f172a;
+      color: #e5e7eb;
+      line-height: 1.6;
+    }
+
+    /* ---------- NAVBAR ---------- */
+    header {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      padding: 18px 10%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: rgba(15, 23, 42, 0.85);
+      backdrop-filter: blur(12px);
+      z-index: 100;
+    }
+
+    .logo {
+      font-size: 24px;
+      font-weight: 600;
+    }
+
+    .logo span {
+      color: #38bdf8;
+    }
+
+    nav a {
+      margin-left: 25px;
+      text-decoration: none;
+      color: #e5e7eb;
+      font-size: 15px;
+      transition: color 0.3s;
+    }
+
+    nav a:hover {
+      color: #38bdf8;
+    }
+
+    /* ---------- HERO ---------- */
+    .hero {
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 0 10%;
+    }
+
+    .hero h1 {
+      font-size: 3rem;
+    }
+
+    .hero h1 span {
+      color: #38bdf8;
+    }
+
+    .typing {
+      font-size: 1.3rem;
+      margin-top: 10px;
+      height: 32px;
+    }
+
+    .hero button {
+      margin-top: 30px;
+      padding: 12px 30px;
+      border-radius: 30px;
+      border: none;
+      background: #38bdf8;
+      color: #020617;
+      font-size: 16px;
+      cursor: pointer;
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+
+    .hero button:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 10px 30px rgba(56,189,248,0.4);
+    }
+
+    /* ---------- SECTIONS ---------- */
+    section {
+      padding: 100px 10%;
+      text-align: center;
+    }
+
+    section h2 {
+      font-size: 2.2rem;
+      margin-bottom: 20px;
+    }
+
+    section p {
+      max-width: 700px;
+      margin: auto;
+      color: #cbd5f5;
+    }
+
+    /* ---------- SKILLS ---------- */
+    .skills {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 25px;
+      margin-top: 40px;
+    }
+
+    .skill {
+      background: #020617;
+      padding: 25px;
+      border-radius: 15px;
+      transition: transform 0.3s, background 0.3s;
+    }
+
+    .skill:hover {
+      transform: translateY(-10px);
+      background: #38bdf8;
+      color: #020617;
+    }
+
+    /* ---------- CONTACT ---------- */
+    .contact a {
+      display: inline-block;
+      margin-top: 20px;
+      color: #38bdf8;
+      text-decoration: none;
+      font-size: 18px;
+    }
+
+    /* ---------- FOOTER ---------- */
+    footer {
+      text-align: center;
+      padding: 20px;
+      background: #020617;
+      color: #94a3b8;
+    }
+
+    /* ---------- ANIMATIONS ---------- */
+    .hidden {
+      opacity: 0;
+      transform: translateY(40px);
+      transition: all 0.8s ease;
+    }
+
+    .show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ---------- RESPONSIVE ---------- */
+    @media (max-width: 768px) {
+      .hero h1 {
+        font-size: 2.2rem;
+      }
+      nav a {
+        margin-left: 15px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- NAVBAR -->
+  <header>
+    <div class="logo">Vipin<span>.</span></div>
+    <nav>
+      <a href="#about">About</a>
+      <a href="#skills">Skills</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero">
+    <h1>Hello, I'm <span>Vipin Manoj</span></h1>
+    <div class="typing" id="typing"></div>
+    <button onclick="document.getElementById('about').scrollIntoView()">Explore</button>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about" class="hidden">
+    <h2>About Me</h2>
+    <p>
+      I am a BTech Computer Science Engineering student passionate about
+      building modern, responsive, and user-friendly web applications.
+      I enjoy turning ideas into elegant digital experiences.
+    </p>
+  </section>
+
+  <!-- SKILLS -->
+  <section id="skills" class="hidden">
+    <h2>Skills</h2>
+    <div class="skills">
+      <div class="skill">HTML & CSS</div>
+      <div class="skill">JavaScript</div>
+      <div class="skill">Python</div>
+      <div class="skill">C++</div>
+      <div class="skill">Web Development</div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact" class="hidden contact">
+    <h2>Contact</h2>
+    <p>Let’s collaborate and build something amazing 🚀</p>
+    <a href="mailto:vipin@example.com">vipin@example.com</a>
+  </section>
+
+  <footer>
+    © 2026 Vipin Manoj | BTech CSE
+  </footer>
+
+  <!-- ================== SCRIPT ================== -->
+  <script>
+    /* Reveal on scroll */
+    const hiddenElements = document.querySelectorAll(".hidden");
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("show");
+        }
+      });
+    });
+    hiddenElements.forEach(el => observer.observe(el));
+
+    /* Typing effect */
+    const textArray = [
+      "BTech CSE Student",
+      "Web Developer",
+      "JavaScript Enthusiast",
+      "Future Software Engineer"
+    ];
+    let index = 0, charIndex = 0;
+    const typingElement = document.getElementById("typing");
+
+    function type() {
+      if (charIndex < textArray[index].length) {
+        typingElement.textContent += textArray[index].charAt(charIndex);
+        charIndex++;
+        setTimeout(type, 80);
+      } else {
+        setTimeout(erase, 1500);
+      }
+    }
+
+    function erase() {
+      if (charIndex > 0) {
+        typingElement.textContent =
+          textArray[index].substring(0, charIndex - 1);
+        charIndex--;
+        setTimeout(erase, 40);
+      } else {
+        index = (index + 1) % textArray.length;
+        setTimeout(type, 300);
+      }
+    }
+
+    type();
+  </script>
+
+</body>
+</html>
